@@ -10,6 +10,7 @@ public record TopicEnrichment(
     String fullSummary,
     String suggestedAction,
     String clientOrSupplier,
+    String source,
     LocalDateTime deadline,
     UrgencyLevel urgency,
     String category,

@@ -40,6 +40,10 @@ public class MessageDTO {
     @Schema(description = "Channel ID")
     private String channelId;
     
+    @JsonProperty("channelName")
+    @Schema(description = "Channel name")
+    private String channelName;
+    
     @JsonProperty("user")
     @Schema(description = "User ID of message sender")
     private String user;
