@@ -56,6 +56,11 @@ public class MessageDTO {
     @Schema(description = "Message text content")
     private String text;
     
+    @JsonProperty("source")
+    @Schema(description = "Source platform of the message", example = "slack")
+    @Builder.Default
+    private String source = "slack";
+    
     @JsonProperty("type")
     @Schema(description = "Message type")
     private String type;
@@ -107,4 +112,12 @@ public class MessageDTO {
     @JsonProperty("messageTimestamp")
     @Schema(description = "Parsed message timestamp")
     private LocalDateTime messageTimestamp;
+    
+    @JsonProperty("ingestedAt")
+    @Schema(description = "When the message was ingested into the system", example = "2025-04-29T10:15:30.00Z")
+    private java.time.Instant ingestedAt;
+    
+    @JsonProperty("relatedUsers")
+    @Schema(description = "List of user IDs related to this message", example = "[\"U12345\", \"U67890\"]")
+    private List<String> relatedUsers;
 }
