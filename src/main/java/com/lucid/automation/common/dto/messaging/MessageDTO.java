@@ -120,4 +120,8 @@ public class MessageDTO {
     @JsonProperty("relatedUsers")
     @Schema(description = "List of user IDs related to this message", example = "[\"U12345\", \"U67890\"]")
     private List<String> relatedUsers;
+    
+    @JsonProperty("permaLink")
+    @Schema(description = "Permanent link to the message", example = "https://workspace.slack.com/archives/C12345/p1234567890123456")
+    private String permaLink;
 }
