@@ -19,5 +19,6 @@ public record SummaryPerPerson(
     @JsonSerialize(using = LocalDateTimeArraySerializer.class)
     LocalDateTime lastMessageDate,
     List<String> keyContributions,
-    List<String> actionItems
+    List<String> actionItems,
+    List<SourceDTO> sources
 ) {}

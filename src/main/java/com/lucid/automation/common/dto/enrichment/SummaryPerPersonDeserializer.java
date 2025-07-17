@@ -37,10 +37,11 @@ public class SummaryPerPersonDeserializer extends JsonDeserializer<SummaryPerPer
         // Handle list fields
         List<String> keyContributions = parseStringList(node, "keyContributions");
         List<String> actionItems = parseStringList(node, "actionItems");
+        List<SourceDTO> sources = parseSourceList(node, "sources");
         
         return new SummaryPerPerson(
             id, username, displayName, imageUrl, summary, messageCount,
-            firstMessageDate, lastMessageDate, keyContributions, actionItems
+            firstMessageDate, lastMessageDate, keyContributions, actionItems, sources
         );
     }
     
@@ -91,6 +92,32 @@ public class SummaryPerPersonDeserializer extends JsonDeserializer<SummaryPerPer
             for (JsonNode item : listNode) {
                 if (item.isTextual()) {
                     result.add(item.asText());
+                }
+            }
+        }
+        
+        return result;
+    }
+
+    private List<SourceDTO> parseSourceList(JsonNode parentNode, String fieldName) {
+        JsonNode listNode = parentNode.get(fieldName);
+        List<SourceDTO> result = new ArrayList<>();
+        
+        if (listNode != null && listNode.isArray()) {
+            for (JsonNode item : listNode) {
+                if (item.isObject()) {
+                    // Parse as SourceDTO object
+                    String permaLink = item.has("permaLink") && !item.get("permaLink").isNull() 
+                        ? item.get("permaLink").asText() : null;
+                    String shortText = item.has("shortText") && !item.get("shortText").isNull() 
+                        ? item.get("shortText").asText() : null;
+                    String name = item.has("name") && !item.get("name").isNull() 
+                        ? item.get("name").asText() : "unknown";
+                    result.add(new SourceDTO(permaLink, shortText, name));
+                } else if (item.isTextual()) {
+                    // Handle backward compatibility - convert string to SourceDTO
+                    String text = item.asText();
+                    result.add(new SourceDTO("deemerge.ai", text, "legacy"));
                 }
             }
         }
