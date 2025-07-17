@@ -13,6 +13,7 @@ public record TopicEnrichment(
     String suggestedAction,
     String clientOrSupplier,
     String source,
+    List<SourceDTO> sources,
     @JsonDeserialize(using = LocalDateTimeArrayDeserializer.class)
     @JsonSerialize(using = LocalDateTimeArraySerializer.class)
     LocalDateTime deadline,
