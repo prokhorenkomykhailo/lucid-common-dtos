@@ -27,6 +27,9 @@ public record TopicEnrichment(
     String periodStartDate,
     String periodEndDate,
     String latestMessageDate,
+    @JsonDeserialize(using = LocalDateTimeArrayDeserializer.class)
+    @JsonSerialize(using = LocalDateTimeArraySerializer.class)
+    LocalDateTime lastUpdated,
     List<EnrichmentUserDTO> peopleInvolved,
     List<SummaryPerPerson> summaryPerPerson,
     Map<String, String> lastMessageDatePerPerson,
