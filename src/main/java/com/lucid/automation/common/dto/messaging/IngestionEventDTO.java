@@ -35,7 +35,7 @@ public class IngestionEventDTO {
     private String deemergeUserName;
 
     @JsonProperty("metadata")
-    private SlackMessageMetadataDTO metadata;
+    private MetadataDTO metadata;
 
     @JsonProperty("message")
     private MessageDTO message;

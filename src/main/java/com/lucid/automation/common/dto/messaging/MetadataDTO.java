@@ -9,13 +9,13 @@ import lombok.NoArgsConstructor;
 import java.util.Map;
 
 /**
- * DTO for Slack message metadata in Kafka messages
+ * DTO for message metadata in Kafka messages
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class SlackMessageMetadataDTO {
+public class MetadataDTO {
     
     @JsonProperty("channelName")
     private String channelName;
