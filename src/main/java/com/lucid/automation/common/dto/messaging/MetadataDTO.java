@@ -50,6 +50,9 @@ public class MetadataDTO {
     @JsonProperty("source")
     private String source;
     
+    @JsonProperty("oldestTs")
+    private String oldestTs;
+    
     @JsonProperty("additionalAttributes")
     private Map<String, Object> additionalAttributes;
     
