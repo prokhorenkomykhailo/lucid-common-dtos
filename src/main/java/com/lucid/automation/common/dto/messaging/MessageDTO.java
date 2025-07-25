@@ -36,6 +36,26 @@ public class MessageDTO {
     @Schema(description = "Team/Workspace ID")
     private String teamId;
     
+    @JsonProperty("teamName")
+    @Schema(description = "Team/Workspace name")
+    private String teamName;
+    
+    @JsonProperty("tenantId")
+    @Schema(description = "Tenant ID")
+    private String tenantId;
+    
+    @JsonProperty("tenantSchema")
+    @Schema(description = "Tenant schema")
+    private String tenantSchema;
+    
+    @JsonProperty("deemergeId")
+    @Schema(description = "Deemerge user ID")
+    private String deemergeId;
+    
+    @JsonProperty("deemergeName")
+    @Schema(description = "Deemerge user name")
+    private String deemergeName;
+    
     @JsonProperty("channelId")
     @Schema(description = "Channel ID")
     private String channelId;

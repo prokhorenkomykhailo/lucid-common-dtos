@@ -111,6 +111,10 @@ public class JobStatusDTO {
         @Schema(description = "Specific channel ID if targeting single channel", example = "C1234567890")
         private String channelId;
         
+        @JsonProperty("channelName")
+        @Schema(description = "Name of the channel if targeting single channel", example = "general")
+        private String channelName;
+        
         @JsonProperty("force")
         @Schema(description = "Whether this is a force re-ingestion", example = "false")
         private Boolean force;
