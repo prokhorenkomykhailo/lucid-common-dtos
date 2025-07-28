@@ -96,6 +96,10 @@ public class JobStatusDTO {
     @Schema(description = "Original job parameters")
     private JobParametersDTO jobParameters;
     
+    @JsonProperty("estimatedTimeLeft")
+    @Schema(description = "Estimated time left in milliseconds until job completion", example = "12000")
+    private Long estimatedTimeLeft;
+    
     @Data
     @Builder
     @NoArgsConstructor
