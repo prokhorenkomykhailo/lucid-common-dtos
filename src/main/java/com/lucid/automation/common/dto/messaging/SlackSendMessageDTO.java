@@ -25,6 +25,9 @@ public class SlackSendMessageDTO {
     @NotBlank(message = "Team ID is required")
     private String teamId;
 
+    @NotBlank(message = "Tenant ID is required")
+    private String tenantId;
+
     @NotBlank(message = "User ID is required")
     private String deemergeUserId;
 

@@ -30,6 +30,9 @@ public class MessageSendDTO {
     @NotBlank(message = "Team ID is required")
     private String teamId;
 
+    @NotBlank(message = "Tenant ID is required")
+    private String tenantId;
+
     @NotBlank(message = "User ID is required")
     private String deemergeUserId;
 
@@ -140,6 +143,7 @@ public class MessageSendDTO {
                 .recipientId(recipientId)
                 .recipientName(recipientName)
                 .teamId(teamId)
+                .tenantId(tenantId)
                 .deemergeUserId(deemergeUserId)
                 .slackChannelId(slackChannelId)
                 .slackChannelName(slackChannelName)
