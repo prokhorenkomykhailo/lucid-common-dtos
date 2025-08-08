@@ -10,11 +10,11 @@ import static com.lucid.common.logging.CommonLoggingConstants.*;
  * Provides consistent trace ID and span ID generation and validation.
  */
 public final class MdcUtils {
-    
+
     private MdcUtils() {
         // Utility class, no instantiation
     }
-    
+
     /**
      * Get or generate request ID from headers
      */
@@ -23,7 +23,7 @@ public final class MdcUtils {
         if (requestId != null && !requestId.trim().isEmpty()) {
             return requestId;
         }
-        
+
         // Check alternative header names
         String[] requestIdHeaders = {"X-Request-ID", "X-Correlation-ID", "X-Amzn-Trace-Id"};
         for (String header : requestIdHeaders) {
@@ -32,10 +32,10 @@ public final class MdcUtils {
                 return value;
             }
         }
-        
+
         return UUID.randomUUID().toString();
     }
-    
+
     /**
      * Generate a new trace ID (32 hex characters)
      */
@@ -45,7 +45,7 @@ public final class MdcUtils {
         String uuid2 = UUID.randomUUID().toString().replace("-", "").substring(0, 16);
         return uuid1 + uuid2;
     }
-    
+
     /**
      * Generate a new span ID (16 hex characters)
      */
@@ -53,21 +53,21 @@ public final class MdcUtils {
         // Generate random UUID and take first 16 hex characters
         return UUID.randomUUID().toString().replace("-", "").substring(0, 16);
     }
-    
+
     /**
      * Check if an ID is valid (not null, not empty, not all zeros)
      */
     public static boolean isValidId(String id) {
         return id != null && !id.trim().isEmpty() && !isAllZeros(id);
     }
-    
+
     /**
      * Check if an ID is all zeros (invalid)
      */
     public static boolean isAllZeros(String id) {
         return id != null && id.matches("0+");
     }
-    
+
     /**
      * Extract headers from a request into a Map for processing
      * This is a utility method to help services convert their request headers
