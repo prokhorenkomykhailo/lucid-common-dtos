@@ -30,10 +30,9 @@ public class MessageSendDTO {
     @NotBlank(message = "Team ID is required")
     private String teamId;
 
-    @NotBlank(message = "Tenant ID is required")
+
     private String tenantId;
 
-    @NotBlank(message = "User ID is required")
     private String deemergeUserId;
 
     @NotBlank(message = "Message text is required")
@@ -43,7 +42,7 @@ public class MessageSendDTO {
     // Slack-specific fields
     private String slackChannelId;
     private String slackChannelName;
-    
+
     /**
      * Optional: Thread timestamp for sending as a thread reply (Slack)
      * If null or empty, the message will be sent as a new message in the channel
@@ -59,9 +58,9 @@ public class MessageSendDTO {
     // Email-specific fields
     @Email(message = "Invalid email format")
     private String emailAddress;
-    
+
     private String emailSubject;
-    
+
     /**
      * Optional: Email content type (HTML or PLAIN)
      */
@@ -118,7 +117,7 @@ public class MessageSendDTO {
      * Validation helper method to check if required fields for Slack are present
      */
     public boolean hasValidSlackFields() {
-        return via == MessageVia.SLACK && 
+        return via == MessageVia.SLACK &&
                slackChannelId != null && !slackChannelId.trim().isEmpty();
     }
 
@@ -126,7 +125,7 @@ public class MessageSendDTO {
      * Validation helper method to check if required fields for Email are present
      */
     public boolean hasValidEmailFields() {
-        return via == MessageVia.EMAIL && 
+        return via == MessageVia.EMAIL &&
                emailAddress != null && !emailAddress.trim().isEmpty() &&
                emailSubject != null && !emailSubject.trim().isEmpty();
     }
@@ -138,7 +137,7 @@ public class MessageSendDTO {
         if (via != MessageVia.SLACK) {
             throw new IllegalArgumentException("Cannot convert non-Slack message to SlackSendMessageDTO");
         }
-        
+
         return SlackSendMessageDTO.builder()
                 .recipientId(recipientId)
                 .recipientName(recipientName)

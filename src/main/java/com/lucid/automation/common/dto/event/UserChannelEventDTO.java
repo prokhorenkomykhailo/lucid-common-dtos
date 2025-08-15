@@ -16,47 +16,57 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserChannelEventDTO {
-    
+
     /**
      * Tenant ID
      */
     private String tenantId;
-    
+
     /**
      * Tenant schema
      */
     private String tenantSchema;
-    
+
     /**
-     * User ID who triggered the event
+     * User ID who triggered the event // deemergeUserId
      */
     private String userId;
-    
+
     /**
      * Channel ID
      */
     private String channelId;
-    
+
     /**
      * Channel name
      */
     private String channelName;
-    
+
+    /**
+     * Team ID (Slack workspace ID)
+     */
+    private String teamId;
+
+    /**
+     * Team name (Slack workspace name)
+     */
+    private String teamName;
+
     /**
      * List of Slack users in this channel
      */
     private List<SlackUserInfo> slackUsers;
-    
+
     /**
      * Event timestamp
      */
     private LocalDateTime timestamp;
-    
+
     /**
      * Event type (e.g., CREATE, UPDATE, DELETE)
      */
     private String eventType;
-    
+
     /**
      * Nested DTO for Slack user information
      */
@@ -69,7 +79,7 @@ public class UserChannelEventDTO {
          * Slack user ID
          */
         private String slackUserId;
-        
+
         /**
          * Slack user name/display name
          */
