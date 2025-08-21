@@ -50,6 +50,11 @@ public class MessageSendDTO {
     private String threadTs;
 
     /**
+     * Optional: Topic ID to track which topic this message is replying/forwarding from
+     */
+    private String topicId;
+
+    /**
      * Optional: Blocks JSON for formatted messages (Slack)
      * If provided, this will be used for rich formatting
      */
@@ -134,6 +139,13 @@ public class MessageSendDTO {
      * Convert to SlackSendMessageDTO for backward compatibility
      */
     public SlackSendMessageDTO toSlackSendMessageDTO() {
+        return toSlackSendMessageDTO(null);
+    }
+
+    /**
+     * Convert to SlackSendMessageDTO with correlation ID
+     */
+    public SlackSendMessageDTO toSlackSendMessageDTO(String correlationId) {
         if (via != MessageVia.SLACK) {
             throw new IllegalArgumentException("Cannot convert non-Slack message to SlackSendMessageDTO");
         }
@@ -144,10 +156,12 @@ public class MessageSendDTO {
                 .teamId(teamId)
                 .tenantId(tenantId)
                 .deemergeUserId(deemergeUserId)
+                .correlationId(correlationId)
                 .slackChannelId(slackChannelId)
                 .slackChannelName(slackChannelName)
                 .text(text)
                 .threadTs(threadTs)
+                .topicId(topicId)
                 .blocks(blocks)
                 .messageType(SlackSendMessageDTO.MessageType.valueOf(messageType.name()))
                 .priority(SlackSendMessageDTO.Priority.valueOf(priority.name()))

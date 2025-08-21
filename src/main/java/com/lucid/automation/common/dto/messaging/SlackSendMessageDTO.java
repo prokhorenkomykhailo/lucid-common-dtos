@@ -29,6 +29,11 @@ public class SlackSendMessageDTO {
 
     private String deemergeUserId;
 
+    /**
+     * Correlation ID for tracking message delivery
+     */
+    private String correlationId;
+
     // Slack-specific fields
     private String slackChannelId;
     private String slackChannelName;
@@ -42,6 +47,11 @@ public class SlackSendMessageDTO {
      * If null or empty, the message will be sent as a new message in the channel
      */
     private String threadTs;
+
+    /**
+     * Optional: Topic ID to track which topic this message is replying/forwarding from
+     */
+    private String topicId;
 
     /**
      * Optional: Blocks JSON for formatted messages (Slack)
