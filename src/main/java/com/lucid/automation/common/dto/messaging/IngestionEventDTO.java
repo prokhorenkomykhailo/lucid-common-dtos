@@ -21,13 +21,13 @@ import java.time.Instant;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class IngestionEventDTO {
-    
+
     @JsonProperty("tenantId")
     private String tenantId;
-    
+
     @JsonProperty("tenantSchema")
     private String tenantSchema;
-    
+
     @JsonProperty("deemergeUserId")
     private String deemergeUserId;
 
@@ -39,10 +39,14 @@ public class IngestionEventDTO {
 
     @JsonProperty("message")
     private MessageDTO message;
-    
+
     @JsonProperty("user")
     private SlackUserDTO user;
-    
+
     @JsonProperty("ingestedAt")
     private Instant ingestedAt;
+
+    @JsonProperty("forceEnrichment")
+    @Builder.Default
+    private Boolean forceEnrichment = false;
 }
