@@ -83,6 +83,12 @@ public class MessageSendDTO {
     private String emailBcc;
 
     /**
+     * Optional: Gmail message ID for reply/forward operations
+     * Required when messageType is THREAD_REPLY or FORWARD and via is EMAIL
+     */
+    private String messageId;
+
+    /**
      * Optional: Message type indicator
      */
     @Builder.Default
@@ -130,8 +136,17 @@ public class MessageSendDTO {
      * Validation helper method to check if required fields for Email are present
      */
     public boolean hasValidEmailFields() {
-        return via == MessageVia.EMAIL &&
-               emailAddress != null && !emailAddress.trim().isEmpty() &&
+        if (via != MessageVia.EMAIL) {
+            return false;
+        }
+
+        // For reply/forward operations, messageId is required
+        if ((messageType == MessageType.THREAD_REPLY || messageType == MessageType.FORWARD) &&
+            (messageId == null || messageId.trim().isEmpty())) {
+            return false;
+        }
+
+        return emailAddress != null && !emailAddress.trim().isEmpty() &&
                emailSubject != null && !emailSubject.trim().isEmpty();
     }
 
