@@ -3,6 +3,7 @@ package com.lucid.automation.common.dto.messaging;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.lucid.automation.common.constants.PlatformConstants;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -57,9 +58,9 @@ public class GmailMessage {
     private String text;
 
     @JsonProperty("source")
-    @Schema(description = "Source platform of the message", example = "gmail")
+    @Schema(description = "Source platform of the message", example = PlatformConstants.GMAIL)
     @Builder.Default
-    private String source = "gmail";
+    private String source = PlatformConstants.GMAIL;
 
     @JsonProperty("type")
     @Schema(description = "Message type")
