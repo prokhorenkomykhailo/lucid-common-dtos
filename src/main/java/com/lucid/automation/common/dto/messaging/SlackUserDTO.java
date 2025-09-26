@@ -42,6 +42,11 @@ public class SlackUserDTO {
     private String image192;
     private String image512;
     private String image1024;
+
+    // Platform-agnostic fields for cross-platform consistency
+    private String uniqueUserId;
+    private String avatarUrl;
+
     private String teamName;
     private Long slackUpdatedAt;
     private LocalDateTime createdAt;
