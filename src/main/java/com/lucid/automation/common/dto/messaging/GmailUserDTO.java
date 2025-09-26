@@ -26,7 +26,13 @@ public class GmailUserDTO {
 
     private Long deemergeUserId;
     private String deemergeUsername;
+    
+    // Platform-agnostic user identifier (new)
+    private String uniqueUserId;
+    
+    // Legacy Gmail-specific identifier (maintained for backward compatibility)
     private String gmailUserSub;
+    
     private String email;
 
     @JsonProperty("full_name")
@@ -38,6 +44,10 @@ public class GmailUserDTO {
     @JsonProperty("family_name")
     private String familyName;
 
+    // Platform-agnostic avatar URL (new)
+    private String avatarUrl;
+
+    // Legacy picture URL (maintained for backward compatibility)
     @JsonProperty("picture_url")
     private String pictureUrl;
 

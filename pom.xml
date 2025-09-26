@@ -12,7 +12,7 @@
 
     <groupId>com.lucid.automation</groupId>
     <artifactId>lucid-common-dtos</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
     <packaging>jar</packaging>
     <name>Lucid Common DTOs</name>
     <description>Shared Data Transfer Objects for Lucid microservices</description>
@@ -47,7 +47,7 @@
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
         </dependency>
-        
+
         <!-- OpenAPI/Swagger -->
         <dependency>
             <groupId>org.springdoc</groupId>
