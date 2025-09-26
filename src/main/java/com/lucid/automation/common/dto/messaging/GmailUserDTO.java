@@ -26,14 +26,17 @@ public class GmailUserDTO {
 
     private Long deemergeUserId;
     private String deemergeUsername;
-    
+
     // Platform-agnostic user identifier (new)
     private String uniqueUserId;
-    
+
     // Legacy Gmail-specific identifier (maintained for backward compatibility)
     private String gmailUserSub;
-    
+
     private String email;
+
+    // New camelCase displayName field for improved user representation
+    private String displayName;
 
     @JsonProperty("full_name")
     private String fullName;
