@@ -102,7 +102,9 @@ public class MessageSendDTO {
 
     public enum MessageVia {
         SLACK,
-        EMAIL
+        GMAIL,
+        EMAIL,
+        OUTLOOK
     }
 
     public enum MessageType {
@@ -136,7 +138,8 @@ public class MessageSendDTO {
      * Validation helper method to check if required fields for Email are present
      */
     public boolean hasValidEmailFields() {
-        if (via != MessageVia.EMAIL) {
+        // Accept GMAIL, EMAIL, or OUTLOOK
+        if (via != MessageVia.GMAIL && via != MessageVia.EMAIL && via != MessageVia.OUTLOOK) {
             return false;
         }
 
@@ -151,6 +154,13 @@ public class MessageSendDTO {
     }
 
     /**
+     * Helper method to check if this is an email-based message (any email provider)
+     */
+    public boolean isEmailMessage() {
+        return via == MessageVia.GMAIL || via == MessageVia.EMAIL || via == MessageVia.OUTLOOK;
+    }
+
+    /**
      * Convert to SlackSendMessageDTO for backward compatibility
      */
     public SlackSendMessageDTO toSlackSendMessageDTO() {
@@ -162,7 +172,7 @@ public class MessageSendDTO {
      */
     public SlackSendMessageDTO toSlackSendMessageDTO(String correlationId) {
         if (via != MessageVia.SLACK) {
-            throw new IllegalArgumentException("Cannot convert non-Slack message to SlackSendMessageDTO");
+            throw new IllegalArgumentException("Cannot convert non-Slack message to SlackSendMessageDTO. Via: " + via);
         }
 
         return SlackSendMessageDTO.builder()
