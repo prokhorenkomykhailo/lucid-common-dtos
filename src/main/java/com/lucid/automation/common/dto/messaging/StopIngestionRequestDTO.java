@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Schema(description = "Request payload for stopping ingestion services")
 public class StopIngestionRequestDTO {
-    
+
     @NotBlank(message = "User ID is required")
     @Pattern(regexp = "^[0-9]+$", message = "User ID must be numeric")
     @JsonProperty("userId")
