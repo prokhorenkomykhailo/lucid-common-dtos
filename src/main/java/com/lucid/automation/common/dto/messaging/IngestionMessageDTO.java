@@ -64,7 +64,7 @@ public class IngestionMessageDTO {
      * Valid values: "SLACK", "GMAIL"
      */
     @JsonProperty("source")
-    @Schema(description = "Source platform", 
+    @Schema(description = "Source platform",
             example = PlatformConstants.SLACK,
             allowableValues = {PlatformConstants.SLACK, PlatformConstants.GMAIL})
     @Builder.Default
@@ -145,7 +145,7 @@ public class IngestionMessageDTO {
      * Unified workspace/team identifier.
      * For Slack: teamId (T-prefixed, e.g., T1234567890)
      * For Gmail: email domain (e.g., "example.com") or "gmail.com" for personal
-     * 
+     *
      * CRITICAL: This field enables cross-platform user identification.
      */
     @JsonProperty("workspaceId")
