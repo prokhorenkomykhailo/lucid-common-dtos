@@ -83,26 +83,13 @@ public class IngestionEventDTO {
     private Object metadata;
 
     /**
-     * Platform-specific message.
-     * Type determined by sourceType:
-     * - "SLACK" → MessageDTO
-     * - "GMAIL" → GmailMessage
+     * Universal message supporting all platforms.
+     * Contains both Slack and Gmail fields; platform-specific fields are nullable.
+     * Replaces the polymorphic message handling with a single unified type.
      */
     @JsonProperty("message")
-    @JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.EXTERNAL_PROPERTY,
-        property = "sourceType",
-        visible = true,
-        defaultImpl = MessageDTO.class  // Default for backward compatibility
-    )
-    @JsonSubTypes({
-        @JsonSubTypes.Type(value = MessageDTO.class, name = "SLACK"),
-        @JsonSubTypes.Type(value = GmailMessage.class, name = "GMAIL")
-    })
-    @Schema(description = "Platform-specific message",
-            oneOf = {MessageDTO.class, GmailMessage.class})
-    private Object message;
+    @Schema(description = "Universal message information for all platforms")
+    private IngestionMessageDTO message;
 
     /**
      * Universal user information supporting all platforms.
@@ -122,30 +109,6 @@ public class IngestionEventDTO {
     private Boolean forceEnrichment = false;
 
     // ==================== Type-Safe Getter Methods ====================
-
-    /**
-     * Get message as Slack MessageDTO.
-     * @return MessageDTO for Slack messages
-     * @throws ClassCastException if not a Slack message
-     */
-    public MessageDTO getSlackMessage() {
-        if (message instanceof MessageDTO) {
-            return (MessageDTO) message;
-        }
-        throw new ClassCastException("Message is not MessageDTO. sourceType: " + sourceType);
-    }
-
-    /**
-     * Get message as Gmail GmailMessage.
-     * @return GmailMessage for Gmail messages
-     * @throws ClassCastException if not a Gmail message
-     */
-    public GmailMessage getGmailMessage() {
-        if (message instanceof GmailMessage) {
-            return (GmailMessage) message;
-        }
-        throw new ClassCastException("Message is not GmailMessage. sourceType: " + sourceType);
-    }
 
     /**
      * Get metadata as Slack MetadataDTO.
@@ -169,6 +132,22 @@ public class IngestionEventDTO {
             return (GmailMetadata) metadata;
         }
         throw new ClassCastException("Metadata is not GmailMetadata. sourceType: " + sourceType);
+    }
+
+    /**
+     * Get message information (works for all platforms).
+     * @return Universal message DTO
+     */
+    public IngestionMessageDTO getMessage() {
+        return message;
+    }
+
+    /**
+     * Set message information.
+     * @param message Universal message DTO
+     */
+    public void setMessage(IngestionMessageDTO message) {
+        this.message = message;
     }
 
     /**
