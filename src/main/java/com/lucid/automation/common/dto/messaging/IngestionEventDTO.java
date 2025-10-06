@@ -3,8 +3,6 @@ package com.lucid.automation.common.dto.messaging;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -61,26 +59,13 @@ public class IngestionEventDTO {
     private String deemergeUserName;
 
     /**
-     * Platform-specific metadata.
-     * Type determined by sourceType:
-     * - "SLACK" → MetadataDTO
-     * - "GMAIL" → GmailMetadata
+     * Unified metadata for all platforms.
+     * Contains both Slack and Gmail fields; platform-specific fields are nullable.
+     * Only relevant fields are populated based on the source platform.
      */
     @JsonProperty("metadata")
-    @JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.EXTERNAL_PROPERTY,
-        property = "sourceType",
-        visible = true,
-        defaultImpl = MetadataDTO.class  // Default for backward compatibility
-    )
-    @JsonSubTypes({
-        @JsonSubTypes.Type(value = MetadataDTO.class, name = "SLACK"),
-        @JsonSubTypes.Type(value = GmailMetadata.class, name = "GMAIL")
-    })
-    @Schema(description = "Platform-specific metadata",
-            oneOf = {MetadataDTO.class, GmailMetadata.class})
-    private Object metadata;
+    @Schema(description = "Unified metadata for all platforms (Slack, Gmail)")
+    private MetadataDTO metadata;
 
     /**
      * Universal message supporting all platforms.
@@ -108,63 +93,9 @@ public class IngestionEventDTO {
     @Builder.Default
     private Boolean forceEnrichment = false;
 
-    // ==================== Type-Safe Getter Methods ====================
-
-    /**
-     * Get metadata as Slack MetadataDTO.
-     * @return MetadataDTO for Slack messages
-     * @throws ClassCastException if not a Slack message
-     */
-    public MetadataDTO getSlackMetadata() {
-        if (metadata instanceof MetadataDTO) {
-            return (MetadataDTO) metadata;
-        }
-        throw new ClassCastException("Metadata is not MetadataDTO. sourceType: " + sourceType);
-    }
-
-    /**
-     * Get metadata as Gmail GmailMetadata.
-     * @return GmailMetadata for Gmail messages
-     * @throws ClassCastException if not a Gmail message
-     */
-    public GmailMetadata getGmailMetadata() {
-        if (metadata instanceof GmailMetadata) {
-            return (GmailMetadata) metadata;
-        }
-        throw new ClassCastException("Metadata is not GmailMetadata. sourceType: " + sourceType);
-    }
-
-    /**
-     * Get message information (works for all platforms).
-     * @return Universal message DTO
-     */
-    public IngestionMessageDTO getMessage() {
-        return message;
-    }
-
-    /**
-     * Set message information.
-     * @param message Universal message DTO
-     */
-    public void setMessage(IngestionMessageDTO message) {
-        this.message = message;
-    }
-
-    /**
-     * Get user information (works for all platforms).
-     * @return Universal user DTO
-     */
-    public IngestionUserDTO getUser() {
-        return user;
-    }
-
-    /**
-     * Set user information.
-     * @param user Universal user DTO
-     */
-    public void setUser(IngestionUserDTO user) {
-        this.user = user;
-    }
+    // ==================== Convenience Access Methods ====================
+    // Note: Lombok @Data generates standard getters/setters for all fields
+    // including getMessage(), getUser(), getMetadata()
 
     // ==================== Convenience Check Methods ====================
 

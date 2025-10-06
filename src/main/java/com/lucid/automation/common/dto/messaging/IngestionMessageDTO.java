@@ -309,18 +309,22 @@ public class IngestionMessageDTO {
 
     /**
      * Check if this is a Slack message.
+     * Helper method - excluded from JSON serialization.
      *
      * @return true if source is "SLACK"
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public boolean isSlackMessage() {
         return PlatformConstants.SLACK.equalsIgnoreCase(source);
     }
 
     /**
      * Check if this is a Gmail message.
+     * Helper method - excluded from JSON serialization.
      *
      * @return true if source is "GMAIL"
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public boolean isGmailMessage() {
         return PlatformConstants.GMAIL.equalsIgnoreCase(source);
     }
@@ -330,9 +334,11 @@ public class IngestionMessageDTO {
      * Priority: workspaceId > teamId > extract from email domain
      *
      * CRITICAL: Used by UserService to create User IDs.
+     * Helper method - excluded from JSON serialization.
      *
      * @return Best available workspace identifier
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public String getBestWorkspaceId() {
         if (workspaceId != null && !workspaceId.isEmpty()) {
             return workspaceId;
@@ -351,8 +357,11 @@ public class IngestionMessageDTO {
      * Get best available workspace name.
      * Priority: workspaceName > teamName > null
      *
+     * Helper method - excluded from JSON serialization.
+     *
      * @return Best available workspace name or null
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public String getBestWorkspaceName() {
         if (workspaceName != null && !workspaceName.isEmpty()) {
             return workspaceName;
@@ -364,12 +373,17 @@ public class IngestionMessageDTO {
     }
 
     /**
-     * Get team/workspace ID (legacy compatibility).
+     * Get team/workspace ID with fallback logic (legacy compatibility).
      * Delegates to getBestWorkspaceId().
      *
-     * @return Workspace identifier
+     * IMPORTANT: This method is annotated with @JsonIgnore to prevent overriding
+     * the Lombok-generated getTeamId() during JSON serialization. The teamId field
+     * itself will still be serialized normally.
+     *
+     * @return Workspace identifier with fallback logic
      */
-    public String getTeamId() {
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public String getTeamIdWithFallback() {
         return getBestWorkspaceId();
     }
 }

@@ -12,7 +12,7 @@
 
     <groupId>com.lucid.automation</groupId>
     <artifactId>lucid-common-dtos</artifactId>
-    <version>1.4.0</version>
+    <version>1.4.2</version>
     <packaging>jar</packaging>
     <name>Lucid Common DTOs</name>
     <description>Shared Data Transfer Objects for Lucid microservices</description>

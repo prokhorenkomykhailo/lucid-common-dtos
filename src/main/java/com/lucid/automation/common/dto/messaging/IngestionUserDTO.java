@@ -320,8 +320,11 @@ public class IngestionUserDTO {
      * Get the best available avatar URL.
      * Priority: avatarUrl > imageOriginal (Slack) > pictureUrl (Gmail)
      *
+     * Helper method - excluded from JSON serialization.
+     *
      * @return Best available avatar URL or null
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public String getBestAvatarUrl() {
         if (avatarUrl != null && !avatarUrl.isEmpty()) {
             return avatarUrl;
@@ -339,8 +342,11 @@ public class IngestionUserDTO {
      * Get the best available display name.
      * Priority: displayName > fullName (Gmail) > name (Slack) > email
      *
+     * Helper method - excluded from JSON serialization.
+     *
      * @return Best available display name
      */
+    @com.fasterxml.jackson.annotation.JsonIgnore
     public String getBestDisplayName() {
         if (displayName != null && !displayName.isEmpty()) {
             return displayName;
