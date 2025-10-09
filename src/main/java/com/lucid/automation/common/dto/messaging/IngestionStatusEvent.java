@@ -40,7 +40,7 @@ public class IngestionStatusEvent {
     private Instant emittedAt;
 
     @JsonProperty("producer_service")
-    @Schema(description = "Service that produced this event", example = "SLACK_INGESTION", required = true, 
+    @Schema(description = "Service that produced this event", example = "SLACK_INGESTION", required = true,
             allowableValues = {"SLACK_INGESTION", "GMAIL_INGESTION", "TEAMS_INGESTION"})
     private String producerService;
 
