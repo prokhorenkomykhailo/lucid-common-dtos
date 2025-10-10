@@ -46,4 +46,8 @@ public class ProgressMetrics {
     @JsonProperty("teams_processed")
     @Schema(description = "Number of teams/workspaces processed", example = "1")
     private Integer teamsProcessed;
+
+    @JsonProperty("last_message_fetched_at")
+    @Schema(description = "Timestamp of the last message fetched", example = "2025-10-10T14:24:58")
+    private java.time.LocalDateTime lastMessageFetchedAt;
 }
