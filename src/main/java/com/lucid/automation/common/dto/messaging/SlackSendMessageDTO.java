@@ -34,6 +34,11 @@ public class SlackSendMessageDTO {
      */
     private String correlationId;
 
+    /**
+     * Message delivery method (always "SLACK" for this DTO)
+     */
+    private String via;
+
     // Slack-specific fields
     private String slackChannelId;
     private String slackChannelName;

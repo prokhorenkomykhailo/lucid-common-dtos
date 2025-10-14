@@ -182,6 +182,7 @@ public class MessageSendDTO {
                 .tenantId(tenantId)
                 .deemergeUserId(deemergeUserId)
                 .correlationId(correlationId)
+                .via("SLACK")
                 .slackChannelId(slackChannelId)
                 .slackChannelName(slackChannelName)
                 .text(text)
