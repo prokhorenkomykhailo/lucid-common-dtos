@@ -13,7 +13,7 @@ import java.util.UUID;
  * DTO for reporting message usage events from ingestion services to Kafka
  * Published by ingestion services (Slack, Gmail) to track message processing
  * Consumed by MessageUsageConsumer to aggregate statistics
- * 
+ *
  * @author vudu
  */
 @Data
