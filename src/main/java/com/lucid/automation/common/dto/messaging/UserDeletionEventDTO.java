@@ -11,7 +11,7 @@ import java.time.Instant;
  * DTO for user deletion events published to Kafka
  * This event notifies other services that a user has been deleted and cleanup is required
  *
- * @author AI Assistant
+ * @author vudu
  */
 @Data
 @NoArgsConstructor
